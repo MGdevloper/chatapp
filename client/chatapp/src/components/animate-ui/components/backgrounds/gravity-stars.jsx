@@ -15,6 +15,9 @@ function GravityStarsBackground({
   starsInteraction = false,
   starsInteractionType = 'bounce',
   points = [],                  // ⬅ MULTIPLE GRAVITY POINTS
+  // new color props to match navbar theme (purple -> blue)
+  starColor1 = '#6C63FF',
+  starColor2 = '#00AAFF',
   className,
   ...props
 }) {
@@ -51,6 +54,9 @@ function GravityStarsBackground({
           mass: Math.random() * 0.5 + 0.5,
           glowMultiplier: 1,
           glowVelocity: 0,
+          // twinkle params for subtle shimmer
+          twinklePhase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.02 + Math.random() * 0.06,
         };
       });
     },
@@ -187,26 +193,40 @@ function GravityStarsBackground({
   ]);
 
   const drawStars = React.useCallback(
-    (ctx) => {
+    (ctx, time) => {
       ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-      const color = readColor();
+      // base color from computed style (kept for fallback)
+      const fallback = readColor();
 
       for (const p of starsRef.current) {
         ctx.save();
-        ctx.shadowColor = color;
-        ctx.shadowBlur = glowIntensity * (p.glowMultiplier || 1) * 2;
-        ctx.globalAlpha = p.opacity;
-        ctx.fillStyle = color;
+
+        // subtle twinkle factor based on a per-star phase and the global time
+        const twinkle = 0.7 + 0.35 * Math.sin((time || 0) * p.twinkleSpeed + p.twinklePhase);
+
+        // create a soft radial gradient for each star that blends from starColor1 to starColor2
+        const cx = p.x * dpr;
+        const cy = p.y * dpr;
+        const radius = Math.max(1, p.size * dpr * 4);
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+        grad.addColorStop(0, starColor1);
+        grad.addColorStop(1, starColor2);
+
+        // shadow uses a tinted color (closer to starColor1) for glow
+        ctx.shadowColor = starColor1 || fallback;
+        ctx.shadowBlur = glowIntensity * (p.glowMultiplier || 1) * 2 * (0.8 + 0.8 * (twinkle - 0.7));
+        ctx.globalAlpha = Math.max(0.12, p.opacity * twinkle);
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x * dpr, p.y * dpr, p.size * dpr, 0, Math.PI * 2);
+        ctx.arc(cx, cy, p.size * dpr, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
     },
-    [dpr, glowIntensity, readColor]
+    [dpr, glowIntensity, readColor, starColor1, starColor2]
   );
 
-  const animate = React.useCallback(() => {
+  const animate = React.useCallback((time) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -214,7 +234,7 @@ function GravityStarsBackground({
     if (!ctx) return;
 
     updateStars();
-    drawStars(ctx);
+    drawStars(ctx, time || performance.now());
 
     animRef.current = requestAnimationFrame(animate);
   }, [updateStars, drawStars]);
@@ -233,6 +253,7 @@ function GravityStarsBackground({
       ref={containerRef}
       data-slot="gravity-stars-background"
       className={cn('relative size-full overflow-hidden', className)}
+      
       {...props}
     >
       <canvas ref={canvasRef} className="block w-full h-full" />

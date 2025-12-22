@@ -1,32 +1,51 @@
 import React, { useEffect, useState } from 'react'
 import Login from '../login/Login'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
 
 function Protected({ Component }) {
   const [access, setaccess] = useState(null)
-
-
+  const navigate=useNavigate()
+  const [data,setdata]=useState(null)
   async function checkandapply() {
+       
     axios.defaults.withCredentials = true
-    const res = await axios.post("http://localhost:5000/verify")
+    try {
+      const res = await axios.post("http://localhost:5000/verify")
 
-    let status = (res.data);
-    
-
-    status.verified == true ? setaccess(true) : setaccess(false)
-
-
+      if(res.data.data){
+        setdata(res.data.data)
+      }
+      
+      if(res.data.verified === true) {
+        setaccess(true)
+      } else if(res.data.verified === false && res.data.email) {
+        // User is logged in but not verified - redirect to verify page
+        navigate(`/verify/${res.data.email}`)
+        setaccess(false)
+      } else {
+        // No token or invalid token - redirect to login
+        navigate("/login")
+        setaccess(false)
+      }
+    } catch (err) {
+      // Error means no valid token - redirect to login
+      navigate("/login")
+      setaccess(false)
+    }
   }
   useEffect(() => {
 
     checkandapply()
+    
   }, [])
+
 
 
   if (access === null) return <h3>Loading...</h3>; // while checking
 
 
-  return access?<Component/>:<Login/>
+  return access ? <Component user={data}/> : null
 
 }
 

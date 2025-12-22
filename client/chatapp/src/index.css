@@ -126,3 +126,81 @@ html,body,#root{
     @apply bg-background text-foreground;
   }
 }
+
+.scroller{
+  overflow-y: scroll;
+  /* background-color: transparent; */
+
+}
+.scroller::-webkit-scrollbar{
+  width: 0%;
+  /* background-color: transparent; */
+/*  */
+}
+
+.theme-bg{
+  background: linear-gradient(135deg, rgba(108, 99, 255, 0.14) 0%, rgba(0, 170, 255, 0.10) 100%);
+  backdrop-filter: blur(12px) saturate(1.05);
+  border: 1px solid rgba(0, 0, 139, 0.586);
+  box-shadow: 0 12px 40px rgba(108, 99, 255, 0.08), inset 0 -1px 0 rgba(255,255,255,0.03);
+  
+}
+
+/* Custom Toast Styling - Theme Match */
+.react-hot-toast > div {
+  position: relative;
+  overflow: hidden;
+}
+
+.react-hot-toast > div::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(108, 99, 255, 0.15) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.react-hot-toast > div::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(0, 170, 255, 0.1) 0%, transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Success toast glow animation */
+.react-hot-toast[data-type="success"] > div {
+  animation: toastSuccessGlow 2s ease-in-out infinite;
+}
+
+@keyframes toastSuccessGlow {
+  0%, 100% {
+    box-shadow: 0 15px 50px rgba(0, 255, 102, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 20px rgba(0, 255, 102, 0.1);
+  }
+  50% {
+    box-shadow: 0 15px 50px rgba(0, 255, 102, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 30px rgba(0, 255, 102, 0.2);
+  }
+}
+
+/* Responsive toast */
+@media (max-width: 640px) {
+  .react-hot-toast {
+    max-width: calc(100vw - 20px) !important;
+  }
+  
+  .react-hot-toast > div {
+    max-width: 100% !important;
+    padding: 14px 18px !important;
+    font-size: 13px !important;
+  }
+}

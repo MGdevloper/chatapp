@@ -27,7 +27,13 @@ Login.post("/login", async (req, res, next) => {
 
 
 
-            user.jwtexpiry = Date.now() + (24 * 60 * 60 * 100)
+            // If previous token window elapsed, force re-verification
+            if (user.jwtexpiry && new Date(user.jwtexpiry).getTime() < Date.now()) {
+                user.isverified = false;
+            }
+
+            // store an absolute expiry timestamp (24h) for server-side checks
+            user.jwtexpiry = Date.now() + (24 * 60 * 60 * 1000)
             await user.save()
 
             const JWT_token = jwt.sign({ email: user.email, username: user.username, jwtexp: user.jwtexpiry, user_id: user._id ,verified:user.isverified},
@@ -42,7 +48,8 @@ Login.post("/login", async (req, res, next) => {
              res.cookie("token", JWT_token, {
                 httpOnly: true,
                 secure: false,
-                maxAge: (24 * 60 * 60 * 100)
+                // align cookie with JWT lifetime (24h)
+                maxAge: (24 * 60 * 60 * 1000)
             });
 
             return res.json({ message: "user logdin", succsess: true })

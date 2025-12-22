@@ -24,6 +24,7 @@ function Login() {
 
     // API CALL – login user
     try{
+        axios.defaults.withCredentials = true
 
         let res=await axios.post("http://localhost:5000/login",form)    
 
@@ -34,7 +35,6 @@ function Login() {
         if(res.succsess==false){
 
           toast.error(JSON.stringify(res.message))
-          console.log("in false");
           
         } 
 
@@ -60,6 +60,7 @@ function Login() {
         }
     }
     catch(err){
+        toast.error("server error")
         console.log(err);
         
     }
