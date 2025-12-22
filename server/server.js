@@ -17,7 +17,7 @@ const app = express();
 let users = [];//[{ room: 'k', username: 'bucher', email: '23bsit024@charusat.edu.in' },{ room: 'i', username: 'atrain', email: '23bsit020@charusat.edu.in' }...]
 let roomsdata=[];
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: "http://192.46.209.204:5173",
     methods: ["GET", "POST"],
     credentials: true
 }))
@@ -35,7 +35,7 @@ app.use(check)
 app.use(logout)
 let server = app.listen(process.env.PORT, async () => {
     await dbconnect()
-    console.log(`server start at:http://localhost:${process.env.PORT}`);
+    console.log(`server start at:http://192.46.209.204:${process.env.PORT}`);
 
 })
 
@@ -44,7 +44,8 @@ let server = app.listen(process.env.PORT, async () => {
 const io = new Server(server, {
 
     cors: {
-        origin: "http://localhost:5173",
+        
+        origin: "http://192.46.209.204:5173",
         methods: ["GET", "POST"],
         credentials: true
     }

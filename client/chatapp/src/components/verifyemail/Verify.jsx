@@ -13,7 +13,7 @@ function Verify() {
     let navigate = useNavigate();
     async function verify() {
 
-        let res = await axios.post(`http://localhost:5000/verify/${email}`)
+        let res = await axios.post(`http://192.46.209.204:5000/verify/${email}`)
 
         // console.log(res.data);
 
@@ -71,7 +71,7 @@ function Verify() {
         try {
             // console.log(otpCode);
             
-            let res=await axios.post("http://localhost:5000/check",{otp:otpCode})
+            let res=await axios.post("http://192.46.209.204:5000/check",{otp:otpCode})
 
             if(res.data.success==false){
                 toast.error(res.data.message)

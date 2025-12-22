@@ -87,7 +87,7 @@ function Home({ user }) {
 
   useEffect(() => {
 
-    const socket = io("http://localhost:5000")
+    const socket = io("http://192.46.209.204:5000")
 
     setsocket(socket)
 

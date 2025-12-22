@@ -32,7 +32,7 @@ function Register() {
 
     //API CALL IN BACKEND   
     try {
-      const res = await axios.post("http://localhost:5000/register", form)
+      const res = await axios.post("http://192.46.209.204:5000/register", form)
       console.log(res);
 
       if (res.data.success == false) {

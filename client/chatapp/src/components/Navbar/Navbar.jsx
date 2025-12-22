@@ -10,7 +10,7 @@ function    Navbar({ userName }) {
 
   const handleLogout = async () => {
     
-    let res = await axios.post("http://localhost:5000/logout", null)
+    let res = await axios.post("http://192.46.209.204:5000/logout", null)
     console.log(res.data.success);
     if(res.data.success==true)
     {

@@ -26,7 +26,7 @@ function Login() {
     try{
         axios.defaults.withCredentials = true
 
-        let res=await axios.post("http://localhost:5000/login",form)    
+        let res=await axios.post("http://192.46.209.204:5000/login",form)    
 
       
         res=res.data
@@ -44,7 +44,7 @@ function Login() {
 
           // localStorage.setItem("jwttoken",res.jwttoken)
           axios.defaults.withCredentials=true
-          let res=await axios.post("http://localhost:5000/verify")
+          let res=await axios.post("http://192.46.209.204:5000/verify")
           // console.log(res.data);
           
         

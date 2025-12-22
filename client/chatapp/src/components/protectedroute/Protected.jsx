@@ -11,7 +11,7 @@ function Protected({ Component }) {
        
     axios.defaults.withCredentials = true
     try {
-      const res = await axios.post("http://localhost:5000/verify")
+      const res = await axios.post("http://192.46.209.204:5000/verify")
 
       if(res.data.data){
         setdata(res.data.data)
